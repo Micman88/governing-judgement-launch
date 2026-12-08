@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The 22 templates | Governing Judgement | Feenix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Arimo:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="templates.js"></script>
+<style>
+:root{--black:#0c0d0d;--teal:#079193;--teal-dark:#05716f;--gold:#D9B26A;--ink:#141616;--muted:#5a6364;--line:#dfe5e5;--off:#f5f7f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Arimo",Arial,sans-serif;color:var(--ink);background:var(--off);line-height:1.5}
+.bar{background:var(--black);color:#fff;border-bottom:3px solid var(--gold)}
+.bar .in{max-width:1100px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:16px}
+.bar a{color:#fff;text-decoration:none}
+.brand{font-family:"Noto Serif",Georgia,serif;letter-spacing:.2em;font-size:16px}
+.sp{flex:1}
+.back{font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:5px;padding:8px 12px}
+.back:hover{background:rgba(255,255,255,.12)}
+main{max-width:1100px;margin:0 auto;padding:40px 16px 80px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--teal-dark)}
+h1{font-family:"Noto Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,46px);margin:10px 0 12px}
+.lead{color:var(--muted);font-size:17px;max-width:700px;margin:0 0 8px}
+.notice{display:none;margin:24px 0 0;padding:16px 18px;border-radius:8px;background:#e4f3f3;border-left:4px solid var(--teal);font-size:15px}
+.notice.warn{border-left-color:var(--gold);background:#f8f0df}
+h2{font-family:"Noto Serif",Georgia,serif;font-size:22px;margin:40px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:24px;transition:box-shadow .3s,border-color .3s}
+.card.hl{border-color:var(--teal);box-shadow:0 0 0 3px rgba(7,145,147,.25)}
+.card .id{font-family:"Noto Serif",Georgia,serif;color:var(--teal-dark);font-size:22px}
+.card .t{font-weight:700;font-size:16px}
+.card .f{font-size:12.5px;color:var(--muted)}
+.card .act{margin-top:auto}
+.btn{display:inline-block;font:600 14px "Arimo",Arial,sans-serif;padding:10px 14px;border-radius:6px;text-decoration:none;background:var(--teal-dark);color:#fff}
+.btn:hover{background:#04514f}
+.soon{display:inline-block;font-size:13px;color:#8a6a2a;font-weight:600;padding:10px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--teal-dark)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="brand" href="index.html">FEENIX</a><span class="sp"></span>
+  <a class="back" id="back" href="read.html">Back to the playbook</a>
+</div></div>
+<main>
+  <div class="eyebrow">Governing Judgement</div>
+  <h1>The 22 Feenix templates</h1>
+  <p class="lead">Editable Word and Excel versions of every template in the playbook. Free to use and adapt in your organisation under the Feenix Governing Judgement Licence.</p>
+  <div class="notice" id="notice" role="status"></div>
+  <div id="list"></div>
+</main>
+<footer>Questions or a missing template: <a href="mailto:hello@feenix.tech">hello@feenix.tech</a>. This playbook is general guidance, not legal advice.</footer>
+<script>
+(function(){
+  var DIR = "templates/";
+  var T = window.GJ_TEMPLATES || [];
+  var parts = {"2":"Part 2  Decide","3":"Part 3  Use","4":"Part 4  Check","5":"Part 5  Prove","6":"Part 6  Review","7":"Part 7  Agents"};
+  var list = document.getElementById("list"), html = "", cur = "";
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function href(t){ return DIR + encodeURIComponent(t.file); }
+
+  // "Back to the playbook" returns to whichever reader opened this page (public or partner)
+  var back = document.getElementById("back");
+  if(document.referrer && /read\.html/.test(document.referrer)){ back.href = document.referrer; }
+
+  T.forEach(function(t){
+    var p = t.id.charAt(0);
+    if(p !== cur){ if(cur) html += "</div>"; cur = p; html += "<h2>" + parts[p] + "</h2><div class='grid'>"; }
+    html += "<div class='card' id='t" + t.id.replace(".","-") + "'><div class='id'>" + esc(t.id) + "</div><div class='t'>" + esc(t.title) + "</div><div class='f'>" + esc(t.format) + " template</div><div class='act'>" +
+      (t.ready ? "<a class='btn' href='" + href(t) + "' download>Download (" + esc(t.format) + ")</a>" : "<span class='soon'>Coming soon</span>") + "</div></div>";
+  });
+  if(cur) html += "</div>";
+  list.innerHTML = html;
+
+  var want = new URLSearchParams(location.search).get("t");
+  if(!want) return;
+  var t = T.filter(function(x){ return x.id === want; })[0];
+  if(!t) return;
+  var n = document.getElementById("notice");
+  var card = document.getElementById("t" + t.id.replace(".","-"));
+  card.classList.add("hl"); setTimeout(function(){ card.scrollIntoView({behavior:"smooth", block:"center"}); }, 150);
+  n.style.display = "block";
+  if(t.ready){
+    n.innerHTML = "Your download of <b>" + esc(t.id + " " + t.title) + "</b> (" + esc(t.format) + ") should start automatically. If it does not, use the Download button below.";
+    setTimeout(function(){ var a = document.createElement("a"); a.href = href(t); a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }, 700);
+  } else {
+    n.className = "notice warn";
+    n.innerHTML = "<b>" + esc(t.id + " " + t.title) + "</b> is being finalised. Email <a href='mailto:hello@feenix.tech?subject=" + encodeURIComponent("Template " + t.id + " " + t.title) + "'>hello@feenix.tech</a> and we will send it to you.";
+  }
+})();
+</script>
+</body>
+</html>

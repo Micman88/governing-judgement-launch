@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Read Governing Judgement | The Feenix Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Arimo:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script>
+  // Soft gate: only visitors who filled in the form (or arrived from the email link) can read here.
+  // Public site: read.html            Partner site: read.html?ed=cices
+  (function(){
+    var C = window.GJ_CONFIG || {}, KEY = C.unlockKey || "gj_unlocked", qs = new URLSearchParams(location.search), ok = false;
+    var ed = qs.get("ed"), E = (C.editions || {})[ed];
+    try{
+      if(qs.get("via") === "email"){ localStorage.setItem(KEY, "1"); }
+      ok = localStorage.getItem(KEY) === "1";
+    }catch(e){ ok = qs.get("via") === "email"; }
+    var home = C.editions ? (E ? ed + "/index.html" : (C.homePage || "index.html")) : "index.html";
+    window.GJ_HOME = home;
+    if(!ok){ location.replace(home + "?gate=read"); }
+  })();
+</script>
+<style>
+:root{--teal:#0b6b6b;--teal-ink:#0d3b3f;--copper:#9a5532;--bg:#1b3438}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at center,#25474c 0%,#122a2d 70%);font-family:"Arimo",Arial,sans-serif;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.bar{flex:none;background:rgba(9,32,35,.92);box-shadow:0 2px 12px rgba(0,0,0,.3);position:relative;z-index:10}
+.bar .in{max-width:1400px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;gap:12px}
+.brand{color:#fff;text-decoration:none;font-family:"Noto Serif",Georgia,serif;letter-spacing:.2em;font-size:16px}
+.title{font-family:"Noto Serif",Georgia,serif;font-size:15px;opacity:.85;white-space:nowrap}
+.sp{flex:1}
+.ctl{font:600 13px "Arimo",Arial,sans-serif;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:5px;padding:8px 11px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ctl:hover{background:rgba(255,255,255,.2)}
+select.ctl{appearance:none;-webkit-appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select.ctl option{color:#161a1b}
+.ctl.tpl{background:var(--copper);border-color:var(--copper)}
+.pg{font-size:13px;opacity:.85;min-width:92px;text-align:center}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 10px 8px;min-height:0;position:relative}
+.nav{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer;line-height:46px}
+.nav:hover{background:rgba(255,255,255,.25)}
+.nav:disabled{opacity:.25;cursor:default}
+#wrap{flex:none;position:relative}
+#book{margin:0 auto}
+.page{background:#fff;overflow:hidden}
+.pc{position:absolute;inset:0}
+.pc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pc .ph{position:absolute;inset:0;display:grid;place-items:center;color:#9bb;font-size:13px;background:#fbfdfd}
+.links{position:absolute;inset:0;z-index:2}
+.links a{position:absolute;display:block;border-radius:3px;transition:background .15s,box-shadow .15s}
+.links a:hover{background:rgba(11,107,107,.12);box-shadow:0 0 0 2px rgba(11,107,107,.45)}
+.links a.tpl{animation:pulse 2.4s ease-in-out 3}
+.links a.tpl:hover{background:rgba(255,255,255,.14);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.7)}}
+.edition{font-family:"Noto Serif",Georgia,serif;font-size:13px;color:#D9B26A;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.hint{flex:none;text-align:center;font-size:12.5px;opacity:.65;padding:4px 10px 12px}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:20;background:inherit}
+#loading img{height:min(60vh,520px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-radius:2px}
+#loading .msg{font-size:14px;opacity:.85}
+@media (max-width:820px){ .title{display:none} .nav{display:none} .ctl.full{display:none} }
+@media (max-width:520px){ .bar .in{gap:8px;padding:0 10px} .brand{font-size:14px;letter-spacing:.14em} .pg{display:none} .ctl{padding:7px 9px} }
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="brand" id="home" href="index.html">FEENIX</a>
+  <span class="title">Governing Judgement</span>
+  <span class="edition" id="edition" hidden></span>
+  <span class="sp"></span>
+  <select class="ctl" id="jump" aria-label="Go to a section of the playbook">
+    <option value="">Contents</option>
+  </select>
+  <a class="ctl tpl" id="tplBtn" href="templates.html" target="_blank" rel="noopener">Templates</a>
+  <span class="pg" id="pg"></span>
+  <button class="ctl full" id="full" type="button">Full screen</button>
+</div></div>
+
+<div class="stage" id="stage">
+  <button class="nav" id="prev" aria-label="Previous page">&#8249;</button>
+  <div id="wrap"><div id="book"></div></div>
+  <button class="nav" id="next" aria-label="Next page">&#8250;</button>
+  <div id="loading"><img src="images/cover.jpg" alt=""><div class="msg" id="msg">Opening the playbook...</div></div>
+</div>
+<div class="hint" id="hint">Drag a page corner, swipe, or use the arrow keys to turn pages. Highlighted boxes are clickable. Template titles download the template.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+(function(){
+  var CFG = window.GJ_CONFIG || {};
+  var QS = new URLSearchParams(location.search), ED = QS.get("ed"), EDN = (CFG.editions || {})[ED] || null;
+  var PDF_URL = EDN ? EDN.pdf : (CFG.readerPdf || CFG.pdfFile);
+  var TPL = CFG.templatesPage || "templates.html";
+  document.getElementById("home").href = window.GJ_HOME || "index.html";
+  document.getElementById("tplBtn").href = TPL;
+  var label0 = EDN ? EDN.label + " edition" : (CFG.editionLabel || "");
+  if(label0){ var edEl = document.getElementById("edition"); edEl.textContent = label0; edEl.hidden = false; }
+  var PAGE_W = 420.9, PAGE_H = 595.3;          // replaced by the real page size once the PDF opens
+  var KEEP = 6, DROP = 14;                       // render pages near the current one, free memory far away
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  var book = document.getElementById("book"), wrap = document.getElementById("wrap");
+  var pg = document.getElementById("pg"), msg = document.getElementById("msg");
+  var pdf, flip, N = 0, pages = [], state = {}, linksDone = {};
+
+  function portrait(){ return window.innerWidth < 820; }
+  function fit(){
+    var stage = document.getElementById("stage");
+    var availH = stage.clientHeight - 30, availW = stage.clientWidth - (portrait() ? 20 : 130);
+    var spreadRatio = (portrait() ? 1 : 2) * PAGE_W / PAGE_H;
+    var w = Math.min(availW, availH * spreadRatio);
+    wrap.style.width = Math.floor(w) + "px";
+    book.style.setProperty("--pw", (w / (portrait() ? 1 : 2)) + "px");
+  }
+
+  function printed(i){ return i + 1; }          // single page index -> printed page number
+  function label(i){
+    if(i <= 0) return "Cover";
+    if(i >= N - 1) return "Back cover";
+    if(portrait() || !flip || flip.getOrientation() === "portrait") return "Page " + printed(i);
+    var a = (i % 2 === 1) ? i : i - 1;          // spreads are (odd, even) pairs
+    return "Pages " + printed(a) + " to " + printed(a + 1);
+  }
+
+  function renderPage(i){
+    if(i < 0 || i >= N || state[i] === "done" || state[i] === "busy") return;
+    state[i] = "busy";
+    var holder = pages[i].querySelector(".pc");
+    pdf.getPage(i + 1).then(function(page){
+      var base = page.getViewport({scale:1});
+      var cssW = Math.max(pages[i].clientWidth || 0, wrap.clientWidth / (portrait() ? 1 : 2), 300);
+      var scale = Math.min(cssW * Math.max(window.devicePixelRatio || 1, 1.5), 1600) / base.width;
+      var vp = page.getViewport({scale:scale});
+      var c = document.createElement("canvas"); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      return page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise.then(function(){
+        if(state[i] !== "busy"){ c.width = 0; return; }
+        var old = holder.querySelector("canvas"); if(old){ old.width = 0; old.remove(); }
+        var ph = holder.querySelector(".ph"); if(ph) ph.remove();
+        holder.insertBefore(c, holder.firstChild); state[i] = "done";
+        if(!linksDone[i]) addLinks(page, base, holder, i);
+      });
+    }).catch(function(){ state[i] = null; });
+  }
+  function freePage(i){
+    if(state[i] !== "done") { state[i] = null; return; }
+    var c = pages[i].querySelector("canvas"); if(c){ c.width = 0; c.remove(); }
+    state[i] = null;
+  }
+  function around(cur){
+    for(var k = cur - 2; k <= cur + KEEP; k++) renderPage(k);
+    for(var j = 0; j < N; j++){ if(state[j] === "done" && (j < cur - DROP || j > cur + DROP)) freePage(j); }
+  }
+
+  function addLinks(page, base, holder, i){
+    linksDone[i] = true;
+    page.getAnnotations({intent:"display"}).then(function(anns){
+      var layer = holder.querySelector(".links");
+      anns.forEach(function(a){
+        if(a.subtype !== "Link") return;
+        var r = base.convertToViewportRectangle(a.rect);
+        var x1 = Math.min(r[0], r[2]), x2 = Math.max(r[0], r[2]), y1 = Math.min(r[1], r[3]), y2 = Math.max(r[1], r[3]);
+        var el = document.createElement("a");
+        el.style.left = (x1 / base.width * 100) + "%"; el.style.top = (y1 / base.height * 100) + "%";
+        el.style.width = ((x2 - x1) / base.width * 100) + "%"; el.style.height = ((y2 - y1) / base.height * 100) + "%";
+        if(a.url){
+          el.href = a.url; el.target = "_blank"; el.rel = "noopener";
+          if(a.url.indexOf("templates.html") > -1){
+            var t = (a.url.split("?")[1] || "");
+            el.href = TPL + (t ? "?" + t : ""); el.className = "tpl"; el.title = "Download this template";
+          }
+          else el.title = a.url;
+        } else if(a.dest){
+          el.href = "#"; el.title = "Go to page";
+          el.addEventListener("click", function(e){
+            e.preventDefault();
+            var d = typeof a.dest === "string" ? pdf.getDestination(a.dest) : Promise.resolve(a.dest);
+            d.then(function(dest){ return dest ? pdf.getPageIndex(dest[0]) : null; }).then(function(idx){ if(idx != null) go(idx); });
+          });
+        } else return;
+        layer.appendChild(el);
+      });
+    });
+  }
+
+  function go(i){
+    if(!flip) return;
+    var cur = flip.getCurrentPageIndex();
+    if(Math.abs(i - cur) <= 2) flip.flip(i); else { flip.turnToPage(i); update(i); }
+  }
+  function update(i){
+    pg.textContent = label(i);
+    document.getElementById("prev").disabled = i <= 0;
+    document.getElementById("next").disabled = i >= N - 1 - (portrait() ? 0 : 1);
+    around(i);
+  }
+
+  fit();
+  var task = pdfjsLib.getDocument(PDF_URL);
+  task.onProgress = function(p){ if(p.total) msg.textContent = "Opening the playbook... " + Math.round(p.loaded / p.total * 100) + "%"; };
+  task.promise.then(function(doc){
+    pdf = doc; N = doc.numPages;
+    return doc.getPage(1).then(function(p1){
+      var v = p1.getViewport({scale:1}); PAGE_W = v.width; PAGE_H = v.height; fit();
+      buildContents();
+      buildBook();
+    });
+  }).catch(function(){
+    msg.innerHTML = 'The playbook could not load. Please refresh the page, or use the download link in the email we sent you.';
+  });
+
+  function buildContents(){
+    var sel = document.getElementById("jump");
+    function add(label, idx){ var o = document.createElement("option"); o.value = String(idx); o.textContent = label; sel.appendChild(o); }
+    var fallback = function(){ (CFG.contents || []).forEach(function(c){ add(c[0], c[1] - 1); }); };
+    pdf.getOutline().then(function(items){
+      if(!items || !items.length){ fallback(); return; }
+      var jobs = items.map(function(it){
+        var d = typeof it.dest === "string" ? pdf.getDestination(it.dest) : Promise.resolve(it.dest);
+        return d.then(function(dest){ return dest ? pdf.getPageIndex(dest[0]) : null; }).catch(function(){ return null; })
+                .then(function(idx){ return { t: it.title, i: idx }; });
+      });
+      Promise.all(jobs).then(function(r){ r.forEach(function(x){ if(x.i != null && x.t) add(x.t.replace(/\s+/g, " ").trim(), x.i); }); if(sel.options.length < 2) fallback(); });
+    }).catch(fallback);
+  }
+
+  function buildBook(){
+    for(var i = 0; i < N; i++){
+      var d = document.createElement("div");
+      d.className = "page";
+      if(i === 0 || i === N - 1) d.setAttribute("data-density", "hard");
+      d.innerHTML = '<div class="pc"><div class="ph">Page ' + printed(i) + '</div><div class="links"></div></div>';
+      book.appendChild(d); pages.push(d);
+    }
+    flip = new St.PageFlip(book, {
+      width: PAGE_W, height: PAGE_H, size: "stretch",
+      minWidth: 200, maxWidth: 1400, minHeight: 283, maxHeight: 1980,
+      showCover: true, usePortrait: true, maxShadowOpacity: 0.4, flippingTime: 750,
+      mobileScrollSupport: false, clickEventForward: true, disableFlipByClick: false, showPageCorners: true
+    });
+    flip.loadFromHTML(pages);
+    flip.on("flip", function(e){ update(e.data); });
+    flip.on("changeOrientation", function(){ update(flip.getCurrentPageIndex()); });
+    document.getElementById("loading").style.display = "none";
+    update(0);
+  }
+
+  document.getElementById("prev").onclick = function(){ flip && flip.flipPrev(); };
+  document.getElementById("next").onclick = function(){ flip && flip.flipNext(); };
+  document.addEventListener("keydown", function(e){
+    if(!flip || e.target.tagName === "SELECT") return;
+    if(e.key === "ArrowRight") flip.flipNext();
+    if(e.key === "ArrowLeft") flip.flipPrev();
+  });
+  document.getElementById("jump").onchange = function(){
+    var v = this.value; this.value = "";
+    if(v === "") return;
+    go(parseInt(v, 10));
+  };
+  document.getElementById("full").onclick = function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  };
+  var t; window.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(function(){ fit(); if(flip){ flip.update(); } }, 150); });
+  document.addEventListener("fullscreenchange", function(){ setTimeout(function(){ fit(); flip && flip.update(); }, 200); });
+})();
+</script>
+</body>
+</html>
