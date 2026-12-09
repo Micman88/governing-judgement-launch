@@ -8,8 +8,8 @@ window.GJ_CONFIG = {
   // 1. Power Automate address.
   //    Before launch: your EXISTING reservation flow address (as now).
   //    On 4 January: the address of the NEW flow "GJ Launch Leads".
-  flowUrl: "PASTE_YOUR_POWER_AUTOMATE_URL_HERE",
-  testMode: false,      // true = the form works but sends nothing (for testing only)
+  flowUrl: "https://defaultc6000866469442dca28bbd9015fc78.92.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/22/workflows/af2be4a2be9e4a628a78592b84b9f162/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=3_i0FtWV82pr7rvKVybrXBMfK6pE9itoDx4SdpEYxHk",
+  testMode: true,       // true = the form works but sends nothing. Set to false on 4 January.
 
   // 2. THE LAUNCH SWITCH.
   //    "prelaunch" = Reserve my copy (now until launch)
