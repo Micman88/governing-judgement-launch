@@ -372,7 +372,6 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
       <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
       <h3 id="doneTitle">Thank you.</h3>
       <p id="doneText"></p>
-      <div class="ctas post" style="margin-top:20px"><a class="btn btn-teal" id="doneDl" href="#" download>Download my copy</a><a class="btn btn-line-dark" id="doneRead" href="#">Read online</a></div>
     </div>
   </div></div>
 </div>
@@ -411,8 +410,6 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
 
   // ---- actions ----
   var gate = $("gate"), form = $("gateForm"), done = $("done"), err = $("err"), btn = $("submitBtn"), intent = "reserve";
-  $("doneRead").href = C.readerPage || "read.html";
-  $("doneDl").href = C.pdfFile || "#";
   function goRead(){ location.href = C.readerPage || "read.html"; }
   function goDownload(){ var a = document.createElement("a"); a.href = C.pdfFile; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); }
 
@@ -470,9 +467,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
         $("doneTitle").textContent = first ? "Thank you, " + first + "." : "Thank you.";
         if(LAUNCH){
           markUnlocked();
-          $("doneText").textContent = "Your copy is on its way. If it is not there in a few minutes, check your junk folder. You can start now.";
-          if(intent === "download") setTimeout(goDownload, 600);
-          if(intent === "read") setTimeout(goRead, 1500);
+          $("doneText").textContent = "Your copy is on its way to your email, with a link to read it online. If it is not there in a few minutes, check your junk folder. To read it now, close this box and click Read online.";
         } else {
           $("doneText").textContent = "You are on the list. We will email Governing Judgement to you on 4 January 2027. If it has not arrived by the end of that day, check your junk folder or email hello@feenix.tech.";
         }
