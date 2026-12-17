@@ -382,6 +382,9 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
   var C = window.GJ_CONFIG || {};
   var LAUNCH = C.mode === "launch";
   var KEY = "gj_unlocked";
+  // Remember who has signed up ON THIS PAGE only: each landing page asks once, then lets them straight in
+  function unlocked(){ try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return false; } }
+  function markUnlocked(){ try{ localStorage.setItem(KEY, "1"); }catch(e){} }
   function $(id){ return document.getElementById(id); }
   function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -417,7 +420,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
     intent = kind;
     if(LAUNCH){
       $("gateTitle").textContent = "Get your free copy";
-      $("gateLead").textContent = "Enter your details to " + (kind === "download" ? "download your copy" : "read online") + ". We will also email you a copy so it is there when you need it.";
+      $("gateLead").textContent = "Enter your details to " + (kind === "download" ? "download your copy" : "read online") + ". We will also email you a copy so it is there when you need it. Signed up on this page before? Use the Read online link in your email to open it on any device.";
       btn.textContent = kind === "download" ? "Download my copy" : "Read online";
     } else {
       $("gateTitle").textContent = "Reserve your free copy";
@@ -434,7 +437,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
     el.addEventListener("click", function(e){
       e.preventDefault();
       var act = el.getAttribute("data-act");
-      if(LAUNCH && get(KEY) === "1"){ if(act === "download") goDownload(); else goRead(); return; }
+      if(LAUNCH && unlocked()){ if(act === "download") goDownload(); else goRead(); return; }
       openGate(act);
     });
   });
@@ -444,7 +447,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
 
   var qs = new URLSearchParams(location.search);
   var src = qs.get("utm_source") || qs.get("source") || (document.referrer ? (new URL(document.referrer)).hostname : "direct");
-  if(qs.get("gate") === "read") openGate(LAUNCH ? "read" : "reserve");
+  if(qs.get("gate") === "read"){ if(LAUNCH && unlocked()) goRead(); else openGate(LAUNCH ? "read" : "reserve"); }
 
   form.addEventListener("submit", function(e){
     e.preventDefault(); err.textContent = "";
@@ -466,7 +469,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
         var first = name.split(/\s+/)[0];
         $("doneTitle").textContent = first ? "Thank you, " + first + "." : "Thank you.";
         if(LAUNCH){
-          store(KEY, "1");
+          markUnlocked();
           $("doneText").textContent = "Your copy is on its way. If it is not there in a few minutes, check your junk folder. You can start now.";
           if(intent === "download") setTimeout(goDownload, 600);
           if(intent === "read") setTimeout(goRead, 1500);

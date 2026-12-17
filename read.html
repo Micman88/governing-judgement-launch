@@ -12,10 +12,12 @@
   (function(){
     var C = window.GJ_CONFIG || {}, KEY = C.unlockKey || "gj_unlocked", qs = new URLSearchParams(location.search), ok = false;
     var ed = qs.get("ed"), E = (C.editions || {})[ed];
+    if(C.editions){ KEY = KEY + "_" + ed; }   // partner site: each edition has its own sign-up
+    var viaEmail = qs.get("via") === "email";
     try{
-      if(qs.get("via") === "email"){ localStorage.setItem(KEY, "1"); }
+      if(viaEmail){ localStorage.setItem(KEY, "1"); }
       ok = localStorage.getItem(KEY) === "1";
-    }catch(e){ ok = qs.get("via") === "email"; }
+    }catch(e){ ok = viaEmail; }
     if(C.editions && !E){ window.GJ_BADLINK = true; return; }   // partner site, edition missing from the link
     var home = C.editions ? ed + "/index.html" : "index.html";
     window.GJ_HOME = home;
