@@ -26,7 +26,7 @@ window.GJ_CONFIG = {
   readerPdf: "playbook/Governing-Judgement-Feenix-Playbook.pdf",
   readerPage: "read.html",
   editionLabel: "",                 // blank on the public site
-  templatesPage: "templates.html",
+  templatesPage: "https://governing-judgement.feenix.tech/templates.html",
   unlockKey: "gj_unlocked",
 
   // 5. Contributors. approved: true ONLY once that person has agreed in writing.

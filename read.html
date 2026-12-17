@@ -135,7 +135,7 @@ html[data-theme="sepia"] .page{background:#f4ecd8}
   var PDF_URL = EDN ? EDN.pdf : (CFG.readerPdf || CFG.pdfFile);
   var TPL = CFG.templatesPage || "templates.html";
   document.getElementById("home").href = window.GJ_HOME || "index.html";
-  document.getElementById("tplBtn").href = TPL;
+  document.getElementById("tplBtn").href = TPL + "?back=" + encodeURIComponent(location.href);
   var label0 = EDN ? EDN.label + " edition" : (CFG.editionLabel || "");
   if(label0){ var edEl = document.getElementById("edition"); edEl.textContent = label0; edEl.hidden = false; }
   var PAGE_W = 420.9, PAGE_H = 595.3;          // replaced by the real page size once the PDF opens
@@ -223,7 +223,7 @@ html[data-theme="sepia"] .page{background:#f4ecd8}
           el.href = a.url; el.target = "_blank"; el.rel = "noopener";
           if(a.url.indexOf("templates.html") > -1){
             var t = (a.url.split("?")[1] || "");
-            el.href = TPL + (t ? "?" + t : ""); el.className = "tpl"; el.title = "Download this template";
+            el.href = TPL + "?" + (t ? t + "&" : "") + "back=" + encodeURIComponent(location.href); el.className = "tpl"; el.title = "Download this template";
           }
           else el.title = a.url;
         } else if(a.dest){
