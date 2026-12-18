@@ -358,6 +358,7 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
       <p class="lead" id="gateLead"></p>
       <div class="field"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" required maxlength="120"></div>
       <div class="field"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required maxlength="200"></div>
+      <div class="field"><label for="orgName">Your organisation</label><input id="orgName" autocomplete="organization" required maxlength="160"></div>
       <div class="field"><label for="role">Your role <span class="opt">(optional)</span></label>
         <select id="role"><option value="">Choose one</option><option>Practitioner</option><option>Reviewer</option><option>Steward</option><option>Sponsor</option><option>Not sure yet</option></select>
         <div class="help">We use this to point you to your first templates.</div></div>
@@ -451,11 +452,13 @@ html[data-theme="sepia"] .panel .lead,html[data-theme="sepia"] .fine,html[data-t
     var name = $("fullName").value.trim(), email = $("email").value.trim();
     if(name.length < 2){ err.textContent = "Please enter your full name."; return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = "Please enter a valid email address."; return; }
+    var orgName = $("orgName").value.trim();
+    if(orgName.length < 2){ err.textContent = "Please enter your organisation."; return; }
     if(!$("privacy").checked){ err.textContent = "Please tick the privacy box so we can send you the playbook."; return; }
     if(!C.testMode && (!C.flowUrl || C.flowUrl.indexOf("http") !== 0)){ err.textContent = "The form is not working right now. Please try again later, or email hello@feenix.tech."; return; }
 
     var payload = {
-      fullName: name, email: email, role: $("role").value, organisation: "", edition: "public", page: "public", action: LAUNCH ? intent : "reserve",
+      fullName: name, email: email, role: $("role").value, organisation: orgName, channel: "Public", edition: "public", page: "public", action: LAUNCH ? intent : "reserve",
       privacyAccepted: "Yes", marketingOptIn: $("optin").checked ? "Yes" : "No",
       source: src, stage: LAUNCH ? "postlaunch" : "prelaunch", website: $("website").value
     };

@@ -76,10 +76,6 @@ select.ctl option{color:#161a1b}
 .seg .t-dark{background:#151818;color:#fff;border-color:#151818}
 .seg .t-sepia{background:#f3e9d2;color:#3d2f1c;border-color:#e2d3b0}
 .seg .t-dark[aria-pressed="true"],.seg .t-sepia[aria-pressed="true"]{box-shadow:0 0 0 3px #079193;border-color:#079193}
-.listen{display:flex;gap:8px}
-.listen button{font:700 14px Arial,Helvetica,sans-serif;padding:10px 12px;border-radius:6px;border:0;cursor:pointer}
-.listen .play{flex:1;background:#D9B26A;color:#0c0d0d}
-.listen .stop{background:#eef2f2;color:#141616}
 .a11y-note{font-size:12px;color:#5a6364;margin:8px 0 0;line-height:1.45}
 .stage{overflow:auto}
 #wrap{margin:auto}
@@ -108,12 +104,9 @@ html[data-theme="sepia"] .page{background:#f4ecd8}
     <div class="a11y-panel" id="a11yPanel" hidden role="dialog" aria-label="Accessibility options">
       <div class="a11y-group"><h4>Page colours</h4>
         <div class="seg"><button type="button" data-theme-set="light" aria-pressed="true">Light</button><button type="button" class="t-dark" data-theme-set="dark" aria-pressed="false">Dark</button><button type="button" class="t-sepia" data-theme-set="sepia" aria-pressed="false">Sepia</button></div></div>
-      <div class="a11y-group"><h4>Page size</h4>
+      <div class="a11y-group" style="margin-bottom:0"><h4>Page size</h4>
         <div class="seg"><button type="button" data-zoom="1" aria-pressed="true">A</button><button type="button" data-zoom="1.25" aria-pressed="false" style="font-size:17px">A</button><button type="button" data-zoom="1.5" aria-pressed="false" style="font-size:20px">A</button></div>
         <p class="a11y-note">Larger sizes let you scroll around the page.</p></div>
-      <div class="a11y-group" style="margin-bottom:0"><h4>Listen to the playbook</h4>
-        <div class="listen"><button type="button" class="play" id="ttsPlay">&#9654; Listen</button><button type="button" class="stop" id="ttsStop">Stop</button></div>
-        <p class="a11y-note" id="ttsNote">Reads the pages on screen aloud with your device's voice, then turns the page and carries on.</p></div>
     </div>
   </div>
   <button class="ctl full" id="full" type="button">Full screen</button>
@@ -398,7 +391,8 @@ html[data-theme="sepia"] .page{background:#f4ecd8}
     else { document.exitFullscreen && document.exitFullscreen(); }
   };
   var t; window.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(function(){ fit(); if(flip){ flip.update(); } }, 150); });
-  document.addEventListener("fullscreenchange", function(){ setTimeout(function(){ fit(); flip && flip.update(); }, 200); });
+  function fsLabel(){ var b = document.getElementById("full"), on = !!document.fullscreenElement; b.textContent = on ? "Exit full screen" : "Full screen"; b.setAttribute("aria-pressed", String(on)); }
+  document.addEventListener("fullscreenchange", function(){ fsLabel(); setTimeout(function(){ fit(); flip && flip.update(); }, 200); });
 })();
 </script>
 <script>
@@ -423,42 +417,6 @@ html[data-theme="sepia"] .page{background:#f4ecd8}
   document.querySelectorAll("[data-zoom]").forEach(function(b){ b.addEventListener("click", function(){ setZoom(b.getAttribute("data-zoom")); }); });
   var z0 = get("gj_zoom") || "1"; if(z0 !== "1") setTimeout(function(){ setZoom(z0); }, 1500); else setZoom("1");
 
-  // read aloud
-  var play = document.getElementById("ttsPlay"), stop = document.getElementById("ttsStop"), note = document.getElementById("ttsNote");
-  var synth = window.speechSynthesis, state = "idle", queue = [], run = 0;
-  if(!synth){ play.disabled = true; note.textContent = "Your browser does not support reading aloud. Try Chrome, Edge or Safari."; return; }
-  function voice(){ var v = synth.getVoices(); return v.filter(function(x){ return /en-GB/i.test(x.lang); })[0] || v.filter(function(x){ return /^en/i.test(x.lang); })[0] || null; }
-  function chunks(t){ return (t.match(/[^.!?]+[.!?]+["\u201d\u2019)]*|[^.!?]+$/g) || []).map(function(s){ return s.trim(); }).filter(Boolean); }
-  function reset(){ state = "idle"; queue = []; play.innerHTML = "&#9654; Listen"; }
-  function loadScreen(id){
-    var R = window.GJ_READER; if(!R) return;
-    var pagesNow = R.onScreen();
-    Promise.all(pagesNow.map(R.pageText)).then(function(texts){
-      if(id !== run || state === "idle") return;
-      queue = chunks(texts.join(" "));
-      if(!queue.length) return afterScreen(id);
-      speakNext(id);
-    });
-  }
-  function afterScreen(id){
-    var R = window.GJ_READER;
-    if(R.isLast()){ reset(); return; }
-    R.next(); setTimeout(function(){ if(id === run && state === "playing") loadScreen(id); }, 1100);
-  }
-  function speakNext(id){
-    if(id !== run || state === "idle") return;
-    if(!queue.length) return afterScreen(id);
-    var u = new SpeechSynthesisUtterance(queue.shift()); var v = voice(); if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
-    u.rate = 0.95; u.onend = function(){ if(state === "playing") speakNext(id); };
-    synth.speak(u);
-  }
-  play.addEventListener("click", function(){
-    if(state === "idle"){ synth.cancel(); state = "playing"; run++; play.innerHTML = "&#10074;&#10074; Pause"; loadScreen(run); }
-    else if(state === "playing"){ synth.pause(); state = "paused"; play.innerHTML = "&#9654; Resume"; }
-    else { synth.resume(); state = "playing"; play.innerHTML = "&#10074;&#10074; Pause"; }
-  });
-  stop.addEventListener("click", function(){ run++; synth.cancel(); reset(); });
-  window.addEventListener("beforeunload", function(){ synth.cancel(); });
 })();
 </script>
 </body>
